@@ -1,97 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sankalpa College</title>
-</head>
-<a href="#Sub"> Jump to Subjects</a>
+<meta charset="utf-8">
+<title>Tic Tac Toe</title>
+<meta name="claude:search" content="A tic-tac-toe game with an animated aurora night-sky background. Play against a friend or the computer (easy or unbeatable). Marks draw themselves, winning lines glow and confetti bursts on a win. Scores are tracked across rounds.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
 <style>
-    body{
-        background-color: rgb(198, 204, 209);
-    }
-</style>
-<body>
-    <h2><b>
-    Wellcome to learning of HTML
-    </b></h2>
-<h2 style="color: rgb(159, 15, 226);">HTML</h2>
-<h3><i> Web Tech I </i></h3>
-<p><strong>
-    My name is Dipendra Shrestha.
-</strong></p>
- <p style="color: rgb(242, 124, 5);" >HyperText Markup Language</p>
-   <br>
-<em>
-    <mark>
-    HTML is used to describe or create the Web page.
-    <br>
-    elements of HTML
-    1.Tags
-    2.Attributes
-</b></p>
-<br>
-<p style="color: blue;">Web Technology I</p>
-<p>My Favourite Color is <del>red</del>blue</p>
-<p>This is <sub>written or printed bellow line</sub></p>
-<p>This is <sup>written or printed above line </sup> text.</p>
-<img src="logo.jpeg" alt="background image"width="100" height="100">
-<ol>
-   <h2 id="Sub">Subjects</h2> 
-    <li>Data Structure and Algorithm</li>
-    <li>WEB Tech I</li>
-    <li>B.Statistic</li>
-    <li>Microprocessor</li>
-    <li>Financial Account</li>
-</ol>
-<table border="th td">
-    
-        <ol>
-        <th>Sunday</th>
-        <th>Monday</th>
-        <th>Tuesday</th>
-        <th>Wednesday</th>
-        <th>Thrusday</th>
-        <th>Friday</th>
-        <th>Saturday</th>
-        
-    </tr>
-    <tr>
-        <td>Regular Class</td>
-        <td>Regular Class</td>
-        <td>Lab for Web</td>
-        <td>Lab for B.Stat</td>
-        <td>Regular Class</td>
-        <td>Lab for Web</td>
-        <td>No Classes</td>
-    </tr> 
-    </table>
-    <a href="C:\Users\Dell\OneDrive\Desktop\Dipendra Shrestha\Another College.html">Another College</a>
-<style>
-    a:link {
-        background-color: aliceblue;
-        color:rgb(208, 239, 9);
-        text-decoration: none;
-    }
-    a:visited{
-        background-color: transparent;
-        color:rgb(12, 30, 224);
-        text-decoration: transparent;
-    }
-    a:hover {
-        background-color: transparent;
-        color:aqua;
-        text-decoration: antiquewhite;
-    }
-    a:active {
-        background-color:transparent;
-        color:brown;
-        text-decoration: none;
-    }
-    
-</style>
-<br>
-<a href="https://www.google.com/">Google</a>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#1a1245; --bg2:#0b1a3a; --bg3:#05060f;
+  --a1:#7c3aed; --a2:#06b6d4; --a3:#ec4899;
+  --text:#f3f0ff; --muted:#b9b3df;
+  --cell:rgba(255,255,255,.07); --cell-h:rgba(255,255,255,.14); --edge:rgba(255,255,255,.18);
+  --x:#ff7a9c; --o:#4de1ff; --star:#fff;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg1:#ffe3f1; --bg2:#e2dcff; --bg3:#cfeaff;
+    --text:#2a1f5c; --muted:#5b5390;
+    --cell:rgba(255,255,255,.55); --cell-h:rgba(255,255,255,.85); --edge:rgba(60,40,140,.2);
+    --x:#e0316b; --o:#0a8fb5; --star:#8b7bd8;
+    color-scheme:light;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{
+  --bg1:#ffe3f1; --bg2:#e2dcff; --bg3:#cfeaff;
+  --text:#2a1f5c; --muted:#5b5390;
+  --cell:rgba(255,255,255,.55); --cell-h:rgba(255,255,255,.85); --edge:rgba(60,40,140,.2);
+  --x:#e0316b; --o:#0a8fb5; --star:#8b7bd8; color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  overflow-x:hidden;
+}
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.b1{width:55vmax;height:55vmax;left:-15vmax;top:-20vmax;background:var(--a1);animation:d1 18s ease-in-out infinite alternate}
+.b2{width:45vmax;height:45vmax;right:-15vmax;top:10vh;background:var(--a2);animation:d2 22s ease-in-out infinite alternate}
+.b3{width:50vmax;height:50vmax;left:15vw;bottom:-28vmax;background:var(--a3);animation:d3 26s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(18vw,14vh) scale(1.2)}}
+@keyframes d2{to{transform:translate(-20vw,18vh) scale(.85)}}
+@keyframes d3{to{transform:translate(14vw,-16vh) scale(1.15)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--star);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
 
+main{position:relative;z-index:1;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px}
+h1{margin:0;font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.02em}
+h1 .x{color:var(--x)} h1 .o{color:var(--o)}
+.modes{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--cell);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+.modes button{font:inherit;font-weight:500;font-size:.9rem;color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .25s,color .25s}
+.modes button[aria-pressed="true"]{background:var(--text);color:var(--bg2)}
+.score{display:flex;gap:12px}
+.score div{min-width:84px;text-align:center;padding:10px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);backdrop-filter:blur(10px);transition:transform .3s,box-shadow .3s}
+.score b{display:block;font-size:1.8rem;line-height:1}
+.score span{font-size:.85rem;color:var(--muted)}
+.score .on{transform:translateY(-4px);box-shadow:0 8px 24px -8px currentColor}
+#sx{color:var(--x)} #so{color:var(--o)} #sd{color:var(--muted)}
+#status{margin:0;min-height:1.6em;font-size:1.15rem;font-weight:500}
+#status.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+.board-wrap{position:relative;width:min(88vw,360px);aspect-ratio:1}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;height:100%;padding:10px;box-sizing:border-box;border-radius:28px;background:var(--cell);border:1px solid var(--edge);backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.cell{position:relative;border:1px solid var(--edge);border-radius:18px;background:var(--cell);padding:12%;cursor:pointer;transition:background .2s,transform .2s;font:inherit}
+.cell:hover:not(:disabled){background:var(--cell-h);transform:translateY(-2px)}
+.cell:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.cell:disabled{cursor:default}
+.cell svg{width:100%;height:100%;overflow:visible;display:block}
+.mark{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 8px currentColor)}
+.mark.draw{animation:draw .45s ease-out both}
+.mark.draw.second{animation-delay:.18s}
+.xm{stroke:var(--x);color:var(--x)} .om{stroke:var(--o);color:var(--o)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cell.dim svg{opacity:.3;transition:opacity .5s}
+.cell.win{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.06);background:var(--cell-h)}}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.strike{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.strike line{stroke:var(--text);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px var(--text));animation:draw .6s .2s ease-out forwards}
+
+.actions{display:flex;gap:10px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a3));box-shadow:0 10px 24px -10px var(--a3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--cell);color:var(--text);border:1px solid var(--edge);box-shadow:none}
+.btn:focus-visible,.modes button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){
+  .blob,.star,.cell.win{animation:none}
+  .mark.draw,.strike line{animation-duration:.01s;animation-delay:0s}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main>
+  <h1><span class="x">Tic</span> Tac <span class="o">Toe</span></h1>
+  <div class="modes" role="group" aria-label="Game mode">
+    <button data-mode="friend" aria-pressed="false">Two players</button>
+    <button data-mode="easy" aria-pressed="false">Easy computer</button>
+    <button data-mode="hard" aria-pressed="true">Hard computer</button>
+  </div>
+  <div class="score" aria-live="polite">
+    <div id="cx" class="on"><b id="sx">0</b><span>You (X)</span></div>
+    <div><b id="sd">0</b><span>Draws</span></div>
+    <div id="co"><b id="so">0</b><span id="olabel">Computer (O)</span></div>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+    <svg class="strike" id="strike" viewBox="0 0 300 300" aria-hidden="true"></svg>
+  </div>
+  <div class="actions">
+    <button class="btn" id="next">New round</button>
+    <button class="btn ghost" id="reset">Reset scores</button>
+  </div>
+</main>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var b,turn,over,mode="hard",locked=false;
+  var score={X:0,O:0,D:0};
+  var boardEl=document.getElementById("board"),strike=document.getElementById("strike"),statusEl=document.getElementById("status");
+  var cells=[];
+
+  // stars
+  var sky=document.getElementById("sky");
+  for(var i=0;i<46;i++){
+    var s=document.createElement("i");s.className="star";
+    s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+    s.style.animationDelay=(Math.random()*3).toFixed(2)+"s";
+    s.style.animationDuration=(2+Math.random()*3).toFixed(2)+"s";
+    sky.appendChild(s);
+  }
+
+  // build cells
+  for(var i=0;i<9;i++){
+    var c=document.createElement("button");
+    c.className="cell";c.setAttribute("aria-label","Cell "+(i+1)+", empty");
+    (function(i){c.addEventListener("click",function(){play(i,true)})})(i);
+    boardEl.appendChild(c);cells.push(c);
+  }
+
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function markSvg(p){
+    var svg=el("svg",{viewBox:"0 0 100 100"});
+    if(p==="X"){
+      svg.appendChild(el("path",{d:"M18 18L82 82",pathLength:1,class:"mark xm draw"}));
+      svg.appendChild(el("path",{d:"M82 18L18 82",pathLength:1,class:"mark xm draw second"}));
+    }else{
+      svg.appendChild(el("circle",{cx:50,cy:50,r:33,pathLength:1,class:"mark om draw",transform:"rotate(-90 50 50)"}));
+    }
+    return svg;
+  }
+
+  function winner(bd){
+    for(var i=0;i<LINES.length;i++){
+      var l=LINES[i];
+      if(bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[1]]===bd[l[2]])return{p:bd[l[0]],line:l};
+    }
+    return null;
+  }
+  function empties(bd){var r=[];for(var i=0;i<9;i++)if(!bd[i])r.push(i);return r}
+  function minimax(bd,p,depth){
+    var w=winner(bd);
+    if(w)return w.p==="O"?10-depth:depth-10;
+    var e=empties(bd);if(!e.length)return 0;
+    var best=p==="O"?-99:99;
+    for(var i=0;i<e.length;i++){
+      bd[e[i]]=p;
+      var v=minimax(bd,p==="O"?"X":"O",depth+1);
+      bd[e[i]]="";
+      best=p==="O"?Math.max(best,v):Math.min(best,v);
+    }
+    return best;
+  }
+  function cpuPick(){
+    var e=empties(b);
+    if(mode==="easy"&&Math.random()<.6)return e[Math.floor(Math.random()*e.length)];
+    var best=-99,moves=[];
+    e.forEach(function(m){
+      b[m]="O";var v=minimax(b,"X",1);b[m]="";
+      if(v>best){best=v;moves=[m]}else if(v===best)moves.push(m);
+    });
+    return moves[Math.floor(Math.random()*moves.length)];
+  }
+
+  function setStatus(t){
+    statusEl.textContent=t;statusEl.classList.remove("pop");void statusEl.offsetWidth;statusEl.classList.add("pop");
+  }
+  function names(){
+    return mode==="friend"?{X:"Player X",O:"Player O"}:{X:"Your",O:"Computer’s"};
+  }
+  function turnText(){
+    if(mode==="friend")return "Player "+turn+"’s turn";
+    return turn==="X"?"Your turn":"Computer is thinking…";
+  }
+  function updateScore(){
+    document.getElementById("sx").textContent=score.X;
+    document.getElementById("so").textContent=score.O;
+    document.getElementById("sd").textContent=score.D;
+    document.getElementById("olabel").textContent=mode==="friend"?"Player O":"Computer (O)";
+    document.querySelector("#cx span").textContent=mode==="friend"?"Player X":"You (X)";
+    document.getElementById("cx").classList.toggle("on",!over&&turn==="X");
+    document.getElementById("co").classList.toggle("on",!over&&turn==="O");
+  }
+
+  function newRound(){
+    b=Array(9).fill("");turn="X";over=false;locked=false;
+    cells.forEach(function(c,i){
+      c.innerHTML="";c.disabled=false;c.className="cell";
+      c.setAttribute("aria-label","Cell "+(i+1)+", empty");
+    });
+    strike.innerHTML="";
+    setStatus(turnText());updateScore();
+  }
+
+  function play(i,byHuman){
+    if(over||b[i]||locked)return;
+    if(byHuman&&mode!=="friend"&&turn!=="X")return;
+    b[i]=turn;
+    cells[i].appendChild(markSvg(turn));
+    cells[i].disabled=true;
+    cells[i].setAttribute("aria-label","Cell "+(i+1)+", "+turn);
+    var w=winner(b);
+    if(w){return finish(w)}
+    if(!empties(b).length){return finish(null)}
+    turn=turn==="X"?"O":"X";
+    setStatus(turnText());updateScore();
+    if(mode!=="friend"&&turn==="O"){
+      locked=true;
+      setTimeout(function(){locked=false;if(!over)play(cpuPick(),false)},650);
+    }
+  }
+
+  function finish(w){
+    over=true;locked=true;
+    cells.forEach(function(c){c.disabled=true});
+    if(w){
+      score[w.p]++;
+      var pos=function(i){return[(i%3)*100+50,Math.floor(i/3)*100+50]};
+      var a=pos(w.line[0]),z=pos(w.line[2]);
+      strike.appendChild(el("line",{x1:a[0],y1:a[1],x2:z[0],y2:z[1],pathLength:1}));
+      cells.forEach(function(c,i){c.classList.add(w.line.indexOf(i)>-1?"win":"dim")});
+      var msg;
+      if(mode==="friend")msg="Player "+w.p+" wins!";
+      else msg=w.p==="X"?"You win!":"Computer wins this one";
+      setStatus(msg);
+      if(mode==="friend"||w.p==="X")confetti(w.p);
+      else{boardEl.classList.add("shake");setTimeout(function(){boardEl.classList.remove("shake")},500)}
+    }else{
+      score.D++;
+      cells.forEach(function(c){c.classList.add("dim")});
+      setStatus("It’s a draw");
+    }
+    updateScore();
+  }
+
+  function confetti(p){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var cols=p==="X"?["#ff7a9c","#ffd166","#fff","#ec4899"]:["#4de1ff","#a78bfa","#fff","#06b6d4"];
+    for(var i=0;i<70;i++){
+      var d=document.createElement("i");d.className="confetti";
+      d.style.left=Math.random()*100+"vw";
+      d.style.background=cols[i%cols.length];
+      d.style.setProperty("--dx",(Math.random()*160-80)+"px");
+      d.style.setProperty("--r",(Math.random()*900-450)+"deg");
+      d.style.animationDuration=(1.8+Math.random()*1.8)+"s";
+      d.style.animationDelay=(Math.random()*.5)+"s";
+      document.body.appendChild(d);
+      setTimeout(function(n){return function(){n.remove()}}(d),4500);
+    }
+  }
+
+  document.querySelectorAll(".modes button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".modes button").forEach(function(o){o.setAttribute("aria-pressed","false")});
+      btn.setAttribute("aria-pressed","true");
+      mode=btn.dataset.mode;score={X:0,O:0,D:0};newRound();
+    });
+  });
+  document.getElementById("next").addEventListener("click",newRound);
+  document.getElementById("reset").addEventListener("click",function(){score={X:0,O:0,D:0};newRound()});
+  newRound();
+})();
+</script>
 </body>
 </html>
